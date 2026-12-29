@@ -10,13 +10,22 @@ NOTE: by default, the extension also de-unfurls the references that GitHub unfur
 in a list, so that only a reference with a `+` shows its title. You can turn this off
 in the option below.
 
-Without the extension:
+The pictures show the same comment. It has a reference without a `+` and a
+reference with a `+`, first in a list and then in text.
 
-<img src="docs/before.png" width="640" alt="A comment with three references, each followed by a plus sign">
+Without the extension, GitHub unfurls the two references in the list and leaves
+the `+`:
 
-With the extension:
+<img src="docs/without.png" width="690" alt="The two list references show a title, and the plus signs are visible">
 
-<img src="docs/after.png" width="640" alt="The same comment, where each reference shows a state icon, the title and the number">
+With the extension, only the references with a `+` are unfurled:
+
+<img src="docs/default.png" width="690" alt="In the list and in the text, only the reference with a plus sign shows a title">
+
+With the extension and the option "Do not de-unfurl", the list reference
+without a `+` also stays unfurled:
+
+<img src="docs/option.png" width="690" alt="The two list references show a title, and in the text only the reference with a plus sign shows a title">
 
 ## Option
 
