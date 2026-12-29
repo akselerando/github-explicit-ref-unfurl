@@ -7,6 +7,7 @@ const COLORS = {open: 'open', closed: 'closed', merged: 'done'}; // Hovercard st
 const cache = new Map(); // Link path → promise of the issue data, or of `null` if it doesn't exist
 const started = new WeakSet(); // Links that are loading, expanded, or known to be missing
 let retryAfter = 0;
+let deUnfurl = false; // The option "Unfurl only references with +"
 
 // GitHub's own hovercard has the title and the state, and needs no token: the request uses the session
 async function fetchItem(path) {
@@ -85,12 +86,35 @@ async function handle(link, plus) {
 	}
 }
 
+// For a reference that GitHub unfurled itself, which it does in lists
+function handleNative(reference) {
+	const link = reference.querySelector('a.issue-link');
+	const shorthand = link?.querySelector('.issue-shorthand');
+	if (!shorthand || started.has(link)) {
+		return;
+	}
+
+	const plus = reference.nextSibling;
+	if (plus?.nodeType === Node.TEXT_NODE && PLUS.test(plus.data)) {
+		// The `+` asks for the title, and GitHub already shows it
+		started.add(link);
+		plus.data = plus.data.slice(1);
+	} else if (deUnfurl) {
+		link.textContent = shorthand.textContent.trim();
+		reference.replaceWith(link);
+	}
+}
+
 function update() {
 	if (Date.now() < retryAfter) {
 		return;
 	}
 
 	for (const body of document.querySelectorAll('.markdown-body')) {
+		for (const reference of body.querySelectorAll('.reference')) {
+			handleNative(reference);
+		}
+
 		if (!body.textContent.includes('+')) {
 			continue;
 		}
@@ -120,4 +144,7 @@ function schedule() {
 
 // Covers page navigation, new comments, edits and the comment preview
 new MutationObserver(schedule).observe(document.documentElement, {childList: true, subtree: true});
-schedule();
+chrome.storage.sync.get({deUnfurl: false}).then(options => {
+	deUnfurl = options.deUnfurl;
+	schedule();
+});

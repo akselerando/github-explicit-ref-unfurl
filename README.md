@@ -7,7 +7,7 @@ This extension solves this by watching for references that are followed by a `+`
 This syntax is similar to what GitLab provides. 
 
 NOTE: links without the `+` will follow GitHub's rule for unfurling. The extension will
-NOT de-unfurl unfurled links without the `+`.
+NOT de-unfurl unfurled links without the `+`, unless you turn on the option below.
 
 Without the extension:
 
@@ -16,6 +16,13 @@ Without the extension:
 With the extension:
 
 <img src="docs/after.png" width="640" alt="The same comment, where each reference shows a state icon, the title and the number">
+
+## Option
+
+The options page of the extension has one option: **Unfurl only references
+with `+`**. With this option, the extension shows a reference that GitHub
+unfurled in a list as `#123` again, unless a `+` follows it. The option is off
+by default.
 
 ## Known limits
 
