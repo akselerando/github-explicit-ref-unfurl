@@ -40,6 +40,10 @@ reference that GitHub unfurled in a list stays unfurled.
 - Each reference needs one request.
 - The extension does not support Discussions or GitHub Enterprise Server.
 
+## AI disclosure
+
+AI was used during development.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
