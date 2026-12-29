@@ -7,7 +7,7 @@ const COLORS = {open: 'open', closed: 'closed', merged: 'done'}; // Hovercard st
 const cache = new Map(); // Link path → promise of the issue data, or of `null` if it doesn't exist
 const started = new WeakSet(); // Links that are loading, expanded, or known to be missing
 let retryAfter = 0;
-let deUnfurl = false; // The option "Unfurl only references with +"
+let keepNative = false; // The option "Do not de-unfurl references automatically unfurled by GitHub"
 
 // GitHub's own hovercard has the title and the state, and needs no token: the request uses the session
 async function fetchItem(path) {
@@ -99,7 +99,7 @@ function handleNative(reference) {
 		// The `+` asks for the title, and GitHub already shows it
 		started.add(link);
 		plus.data = plus.data.slice(1);
-	} else if (deUnfurl) {
+	} else if (!keepNative) {
 		link.textContent = shorthand.textContent.trim();
 		reference.replaceWith(link);
 	}
@@ -142,9 +142,9 @@ function schedule() {
 	timer = setTimeout(update, 150);
 }
 
-// Covers page navigation, new comments, edits and the comment preview
-new MutationObserver(schedule).observe(document.documentElement, {childList: true, subtree: true});
-chrome.storage.sync.get({deUnfurl: false}).then(options => {
-	deUnfurl = options.deUnfurl;
+chrome.storage.sync.get({keepNative: false}).then(options => {
+	keepNative = options.keepNative;
+	// Covers page navigation, new comments, edits and the comment preview
+	new MutationObserver(schedule).observe(document.documentElement, {childList: true, subtree: true});
 	schedule();
 });

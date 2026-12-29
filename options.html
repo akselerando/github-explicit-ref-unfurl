@@ -6,11 +6,11 @@
 	:root { color-scheme: light dark; }
 	body { font: 14px/1.5 system-ui, sans-serif; max-width: 34em; margin: 1.5em; }
 </style>
-<label><input id="deUnfurl" type="checkbox"> Unfurl only references with <code>+</code></label>
+<label><input id="keepNative" type="checkbox"> Do not de-unfurl references automatically unfurled by GitHub</label>
 <p>
-	GitHub unfurls a reference that is in a list. With this option, the extension shows
-	such a reference as <code>#123</code> again, unless a <code>+</code> follows it.
-	Reload the open GitHub tabs after a change.
+	GitHub unfurls a reference that is in a list. By default, the extension shows such a
+	reference as <code>#123</code> again, unless a <code>+</code> follows it. With this
+	option, the extension leaves it unfurled. Reload the open GitHub tabs after a change.
 </p>
 <script src="options.js"></script>
 </html>

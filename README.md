@@ -6,8 +6,9 @@ the link is in a list. This is currently not something the user can turn on or o
 This extension solves this by watching for references that are followed by a `+` (e.g. `#123+` or `owner/repo#123+`). 
 This syntax is similar to what GitLab provides. 
 
-NOTE: links without the `+` will follow GitHub's rule for unfurling. The extension will
-NOT de-unfurl unfurled links without the `+`, unless you turn on the option below.
+NOTE: by default, the extension also de-unfurls the references that GitHub unfurls
+in a list, so that only a reference with a `+` shows its title. You can turn this off
+in the option below.
 
 Without the extension:
 
@@ -19,10 +20,9 @@ With the extension:
 
 ## Option
 
-The options page of the extension has one option: **Unfurl only references
-with `+`**. With this option, the extension shows a reference that GitHub
-unfurled in a list as `#123` again, unless a `+` follows it. The option is off
-by default.
+The options page of the extension has one option: **Do not de-unfurl references
+automatically unfurled by GitHub**. It is off by default. With this option, a
+reference that GitHub unfurled in a list stays unfurled.
 
 ## Known limits
 

@@ -1,9 +1,9 @@
-const checkbox = document.querySelector('#deUnfurl');
+const checkbox = document.querySelector('#keepNative');
 
-chrome.storage.sync.get({deUnfurl: false}).then(({deUnfurl}) => {
-	checkbox.checked = deUnfurl;
+chrome.storage.sync.get({keepNative: false}).then(({keepNative}) => {
+	checkbox.checked = keepNative;
 });
 
 checkbox.addEventListener('change', () => {
-	chrome.storage.sync.set({deUnfurl: checkbox.checked});
+	chrome.storage.sync.set({keepNative: checkbox.checked});
 });
